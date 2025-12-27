@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Madrasa Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    <!-- html2pdf.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        // ব্রাউজারে "process is not defined" ইরর বন্ধ করার জন্য পলফিল
+        window.process = window.process || { env: {} };
+    </script>
+    <style>
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif !important;
+            -webkit-tap-highlight-color: transparent;
+            text-rendering: optimizeLegibility;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+        }
+
+        @media print {
+            .print-hidden { display: none !important; }
+            body { background: white !important; margin: 0 !important; }
+            @page { size: A4; margin: 0.5in; }
+            .print-content-container {
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+        }
+
+        .preview-box {
+            background-color: #f1f5f9;
+            padding: 40px 15px;
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .a4-container {
+            background: white;
+            padding: 0.5in;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .a4-portrait { width: 210mm; min-height: 297mm; }
+        .a4-landscape { width: 297mm; min-height: 210mm; }
+
+        .solaiman-font { font-family: 'SolaimanLipi', sans-serif !important; }
+        
+        .report-header-title {
+            font-weight: 900 !important;
+            color: #064e3b;
+            line-height: 1.3;
+        }
+
+        .sig-container {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 40px;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        .sig-box {
+            text-align: center;
+            width: 160px;
+            border-top: 1.5px solid #1e293b;
+            padding-top: 5px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .scroll-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .entry-table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+            background: white;
+            border: 1px solid #e2e8f0;
+        }
+
+        .watermark-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+            width: 70%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .content-inner {
+            position: relative;
+            z-index: 5;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flexible-table {
+            width: 100% !important;
+            table-layout: auto !important;
+            border-collapse: collapse !important;
+        }
+
+        .flexible-table th, .flexible-table td {
+            white-space: nowrap;
+            padding: 8px 12px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
